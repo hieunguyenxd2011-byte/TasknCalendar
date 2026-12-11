@@ -1,0 +1,28 @@
+node_modules/
+dist/
+web-dist/
+server/local.sqlite*
+.wrangler/
+keys/
+updates/
+# Dữ liệu cá nhân và bản sao tạm
+TasknCalendar-Sync/
+du-lieu-nguoi-dung/
+_luu-tru/
+debug.log
+*.pem
+!update-pubkey.pem
+.env*
+.dev.vars*
+.taskncalendar-local-source
+# Bộ chạy Electron đặt cạnh mã nguồn
+*.exe
+*.dll
+*.pak
+*.bin
+*.dat
+locales/
+resources/
+vk_swiftshader_icd.json
+LICENSE.electron.txt
+LICENSES.chromium.html

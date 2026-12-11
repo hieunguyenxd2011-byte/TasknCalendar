@@ -1,0 +1,11 @@
+const { contextBridge, ipcRenderer } = require('electron');
+const CH = ['state:get','settings:save','account:add','account:remove','sync:events','sync:tasks','event:save','event:delete','event:restore','event:series','item:convert','event:compose-mail','cal:add','cal:update','cal:subscribe','cal:delete','list:save','list:delete','window:show','task:save','task:delete','app-profile:save','app-profile:delete','app-profile:open-folder','app-profile:read-status','app-release:status','app-release:save','app-release:delete','app-journal:save','app-journal:delete','project:save','project:move','project:checklist-done','project:checklist-schedule','project:checklist-session','project:delete-column','project:rename-folder','project:declare-folder','project:remove-folder','history:undo','open:external','export:save','import:open','update:check','update:info','update:pick','local-sync:status','local-sync:connect','local-sync:run','local-sync:disconnect','ai:draft','ai:voice','ai:ask','cloud:status','cloud:connect','cloud:run','cloud:disconnect','cloud:code','cloud:devices','cloud:revoke','push:key','push:subscribe','push:unsubscribe','push:test','shortcut:icon','shortcut:desktop:list','shortcut:desktop:add','shortcut:desktop:remove','shortcut:desktop:open','mail:connect','mail:status','mail:check','mail:disable','mail:options','mail:read','mail:desktop-accounts','mail:desktop-connect','mail:folders','mail:set-folders','mail:show-outlook','kb:info','kb:add-folder','kb:remove-folder','kb:create-shelves','kb:scan','kb:stop','kb:search','kb:page','kb:list','kb:open','kb:reveal','kb:rename', 'kb:standard', 'kb:browse', 'kb:open-folder', 'kb:match', 'kb:annotate', 'kb:bind', 'kb:unbind', 'file:pick', 'file:open', 'file:reveal'];
+contextBridge.exposeInMainWorld('api', {
+  invoke: (ch, ...args) => {
+    if (!CH.includes(ch)) throw new Error('Kênh IPC không hợp lệ: ' + ch);
+    return ipcRenderer.invoke(ch, ...args);
+  },
+  onLocalSync: (callback) => { ipcRenderer.on('local-sync:changed', (_, local) => callback(local)); },
+  onWindowAwake: (callback) => { ipcRenderer.on('window:awake', (_, awake) => callback(awake)); },
+  onMail: (callback) => { ipcRenderer.on('mail:changed', () => callback()); }
+});

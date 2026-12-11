@@ -1,0 +1,176 @@
+/* Điện thoại và máy tính bảng. Chỉ nạp trên bản web. */
+
+/* Giữ thao tác vuốt ở cả hai chiều trên các bảng, kể cả khi iPad dùng chế độ trang web máy tính. */
+.web :is(.t-side,.t-main,.task-stats-table,.tl-board-list,.project-board,.project-cards,.project-view,.project-attention,.project-table-wrap,.gantt-scroll){
+  scrollbar-width:none;
+  scrollbar-gutter:auto;
+}
+.web :is(.t-side,.t-main,.task-stats-table,.tl-board-list,.project-board,.project-cards,.project-view,.project-attention,.project-table-wrap,.gantt-scroll)::-webkit-scrollbar{display:none}
+
+
+/* Ẩn chỉ báo cuộn của Lịch trên web, kể cả trình duyệt dùng WebKit cũ. */
+.web :is(body.calendar-mode,.calendar-mode #sidebar,.calendar-mode #appRailList,.calendar-mode #main,
+  .calendar-mode :is(.tg-body,.tg-date-window,.allday,.cols,.m-grid,.scroll,.event-preview,.quick-create,.modal,.pc-session-list)){
+  scrollbar-width:none;
+  scrollbar-gutter:auto;
+}
+.web :is(body.calendar-mode,.calendar-mode #sidebar,.calendar-mode #appRailList,.calendar-mode #main,
+  .calendar-mode :is(.tg-body,.tg-date-window,.allday,.cols,.m-grid,.scroll,.event-preview,.quick-create,.modal,.pc-session-list))::-webkit-scrollbar{
+  display:none;
+  width:0;
+  height:0;
+}
+
+/* thanh bên thành ngăn kéo, nút tạo nổi (khi thanh bên bị ẩn) */
+.web-fab,.web-backdrop{display:none}
+.web .tg-touch-pan,.web .tg-touch-pan :is(.ev[data-ev]:not(.ro),.ev.task){touch-action:pan-y pinch-zoom}
+@media(max-width:1000px),(pointer:coarse) and (max-width:1400px){
+  .web #sidebar:not(.drawer-open){display:none}
+  .web #sidebar.drawer-open{display:block;position:fixed;z-index:41;left:0;top:0;bottom:0;width:min(300px,86vw);padding:calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom));background:var(--bg);box-shadow:0 0 30px #000a;overscroll-behavior:contain}
+  .web .web-backdrop.drawer-open{display:block;position:fixed;inset:0;z-index:40;background:#0008}
+  .web .web-fab{display:grid;place-items:center;position:fixed;z-index:29;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));width:54px;height:54px;border:0;border-radius:18px;background:var(--accent-bg);color:var(--text);font-size:28px;box-shadow:0 4px 14px #0007;cursor:pointer}
+  .web:has(#modeProjects.on,#modeApps.on) .web-fab{display:none}
+  .web .project-mode .web-backdrop{display:none}
+}
+
+@media(max-width:760px){
+  .web body{display:flex;flex-direction:column;height:100dvh;overscroll-behavior:none}
+
+  /* thanh trên hai hàng */
+  .web #topbar{flex:none;flex-wrap:wrap;height:auto;gap:2px 4px;padding:calc(4px + env(safe-area-inset-top)) 6px 4px}
+  .web #topbar :is(.brand,.spacer,#weekBadge,#btnSync,#btnHelp,.top-launcher){display:none}
+  .web .top-tools{display:contents}
+  .web #btnSidebar{order:1}
+  .web #title{order:2;flex:1;font-size:17px;margin:0 2px}
+  .web .top-search,.web #btnCalaVoice{order:3}
+  .web #topbar::after{content:'';order:4;flex-basis:100%}
+  .web #btnPrev{order:5}.web #btnToday{order:6;padding:0 14px}.web #btnNext{order:7}
+  .web #topbar :is(#btnPrev,#btnNext){width:36px;height:36px}
+  .web #btnToday,.web .view-button{height:34px;font-size:13px}
+  .web #viewControl{order:8;margin:0 0 0 auto}
+  .web:has(#modeCal:not(.on)) #topbar :is(#btnPrev,#btnToday,#btnNext,#viewControl){display:none}
+  .web .top-search-panel{position:fixed;top:calc(48px + env(safe-area-inset-top));left:8px;right:8px;width:auto}
+
+  /* thanh chuyển chế độ ở đáy */
+  .web .seg{position:fixed;z-index:30;left:0;right:72px;bottom:0;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border-width:1px 0 0;border-radius:0;background:var(--bg)}
+  .web .seg button{flex:1;width:auto;height:55px;align-content:center;gap:5px}
+  .web .seg button::after{content:attr(aria-label);font-size:11px}
+  .web #btnSettings{display:grid;align-content:center;justify-items:center;gap:3px;position:fixed;z-index:30;right:0;bottom:0;width:72px;height:calc(56px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);border:solid var(--line);border-width:1px 0 0 1px;border-radius:0;background:var(--bg)}
+  .web #btnSettings::after{content:'Cài đặt';font:11px/1.2 "Segoe UI",system-ui,sans-serif}
+  .web #layout{flex:1;height:auto;min-height:0;margin-bottom:calc(56px + env(safe-area-inset-bottom))}
+  .web #main{margin:0;border-radius:0}
+  .web .web-fab{bottom:calc(70px + env(safe-area-inset-bottom))}
+  .web #toasts{bottom:calc(132px + env(safe-area-inset-bottom));width:max-content;max-width:94vw}
+
+  /* lưới giờ */
+  .web :is(.gutter,.hours){width:40px}
+  .web .gutter{font-size:9px}
+  .web .hours span{right:4px;font-size:10px}
+  .web .dayh{font-size:10px;letter-spacing:0}
+  .web .dayh b{width:32px;height:32px;font-size:17px}
+  .web .ev{padding:1px 3px;font-size:11px;line-height:1.2;overflow-wrap:anywhere}
+  .web .ev .r{font-size:10px}
+  .web .bar{padding:0 3px;font-size:11px}
+
+  /* tháng, năm */
+  .web .m-head{font-size:9px}
+  .web .m-cell{padding:1px}
+  .web .m-cell .n{width:22px;height:22px;margin:1px auto 0}
+  .web .m-cell .lunar{position:static;display:block;margin-bottom:1px;text-align:center;font-size:9px;line-height:1.1}
+  .web .chip{padding:0 2px;font-size:10px;text-overflow:clip}
+  .web .chip-time{display:none}
+  .web .chip .calendar-task-check{width:10px}
+  .web .chip .calendar-task-check span{width:8px;height:8px;font-size:6px}
+  .web .chip .calendar-task-label .t{text-overflow:clip}
+  .web .more{padding-left:2px;font-size:10px}
+  .web .year{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:10px}
+
+  /* lịch biểu, tìm kiếm */
+  .web .scroll{padding:8px 10px 84px}
+  .web .scroll.search-results{padding-top:62px}
+  .web .ag-day{grid-template-columns:56px minmax(0,1fr);gap:6px}
+  .web .ag-date b{display:block;margin:0}
+  .web .ag-row{flex-wrap:wrap;gap:4px 8px;padding:8px 2px}
+  .web .ag-row .tm{width:84px}
+  .web .ag-row>span:not(.dot,.tm,.tag){flex:1;min-width:0;overflow-wrap:anywhere}
+
+  /* công việc */
+  .web .t-wrap{flex-direction:column;gap:0}
+  .web .t-side{display:flex;flex:none;align-items:center;gap:6px;width:auto;overflow-x:auto;padding:8px 10px;border-bottom:1px solid var(--calendar-line)}
+  .web .t-side h4{display:none}
+  .web .t-lists-head{flex:none;margin:0}
+  .web .t-list{flex:none}
+  .web .t-side button{flex:none;width:auto;white-space:nowrap;border:1px solid var(--line)}
+  .web .t-side button.icon-btn{width:32px;height:32px}
+  .web .t-main{padding:10px 10px 84px}
+  .web .t-add{flex-wrap:wrap}
+  .web .t-add input{flex-basis:100%}
+
+  /* dự án */
+  .web .project-mode #main{margin:0;border-radius:0}
+  .web .project-workspace{grid-template-columns:minmax(0,1fr)}
+  .web .tl-side{position:absolute;z-index:4;inset:0;display:none;padding:8px;background:var(--bg)}
+  .web .side-open .tl-side{display:grid}
+  .web .tl-head .tl-side-toggle,.web .tl-side .tl-side-toggle{display:inline-grid;place-items:center}
+  .web .project-content{border:0;border-radius:0}
+  .web .tl-head{gap:6px;padding:7px 10px}
+  .web .tl-head .tl-space{display:none}
+  .web .project-board{padding:10px;scroll-snap-type:x proximity}
+  .web .project-lane:not(.collapsed),.web .project-new-lane{flex-basis:84vw;scroll-snap-align:start}
+  .web .modal.project-card-modal{padding:0 0 env(safe-area-inset-bottom)}
+  .web .project-view{padding:10px}
+  .web .project-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+  /* hộp thoại thành tấm trượt từ đáy */
+  .web #modalRoot .back{place-items:end center}
+  .web :is(.modal,.project-card-modal){width:100vw;max-height:calc(100dvh - 24px - env(safe-area-inset-top));padding:16px 16px calc(16px + env(safe-area-inset-bottom));border-radius:16px 16px 0 0}
+  .web :is(.quick-create,.event-preview){top:auto!important;left:0!important;right:0;bottom:0;width:100%;max-height:78dvh;border-radius:16px 16px 0 0;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+  .web .settings-header{padding:calc(10px + env(safe-area-inset-top)) 12px 10px}
+  .web .settings-nav{max-height:30dvh;padding:10px 12px}
+}
+
+/* máy tính bảng, điện thoại xoay ngang: thanh trên một hàng, bỏ bớt cho đủ chỗ */
+@media(min-width:761px){
+  .web #topbar{height:calc(64px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+  .web #layout{height:calc(100% - 64px - env(safe-area-inset-top))}
+}
+@media(min-width:761px) and (max-width:1200px){
+  .web #topbar{gap:4px;padding-inline:8px}
+  .web #topbar :is(.brand,.spacer,#weekBadge,#btnHelp,.top-launcher){display:none}
+  .web #btnToday{flex:none;padding:0 14px;white-space:nowrap}
+  .web #title{flex:1;font-size:18px}
+}
+
+@media(pointer:coarse) and (min-width:761px) and (max-width:1400px){
+  .web #topbar{gap:5px}
+  .web #topbar :is(.brand,#weekBadge,#btnHelp){display:none}
+  .web #topbar :is(.icon-btn,.seg button){min-width:44px;min-height:44px}
+  .web #topbar :is(.view-button,#btnToday){min-height:44px}
+}
+
+@media(pointer:coarse) and (max-width:1400px) and (prefers-reduced-motion:no-preference){
+  .web .event-preview{animation:preview-enter 150ms ease-out}
+  @keyframes preview-enter{from{transform:translateY(16px);opacity:0}}
+}
+
+@media(pointer:coarse) and (max-width:1400px){
+  .web .event-preview{inset:auto auto 0 50%!important;translate:-50% 0;width:min(640px,100%);max-height:76dvh;padding:16px 20px calc(16px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;overscroll-behavior:contain;box-shadow:0 -8px 32px #0006}
+  .web .event-preview-icon{width:44px;height:44px}
+  .web #sidebar :is(summary,.unscheduled-task,.cal-item){min-height:40px}
+  .web #sidebar .sidebar-group-action{width:36px;height:36px}
+  .web #sidebar :is(.cal-group.has-action,#unscheduledTasks) summary{margin-right:40px}
+}
+
+/* cảm ứng */
+@media(pointer:coarse){
+  .web body{-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+  .web :is(.modal,.event-preview,.settings-content,.toast,input,textarea){-webkit-user-select:text}
+  .web :is(.ev,.bar,.chip,.col,.allday,.m-cell){-webkit-touch-callout:none;-webkit-user-select:none}
+  /* vuốt trên sự kiện là cuộn; kéo thả sau khi giữ (xem holdToDrag) */
+  .web :is(.ev[data-ev]:not(.ro),.ev.task,.bar.task,.m-grid .chip){touch-action:manipulation}
+  .web .drag-armed{outline:2px solid var(--accent);filter:brightness(1.25)}
+  .web .ev .rz{height:min(12px,40%)}
+  .web .ev :is(.rz,.grid-width-grip)::after{content:none}
+  /* chữ nhỏ hơn 16px khiến iPhone tự phóng to khi chạm vào ô nhập */
+  .web :is(input:not([name=title]),select,textarea,[contenteditable]){font-size:16px!important}
+}

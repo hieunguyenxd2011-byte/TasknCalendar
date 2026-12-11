@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; script-src 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lịch & Công việc</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="projects.css">
+<link rel="stylesheet" href="app-studio.css">
+</head>
+<body>
+<header id="topbar">
+  <button class="icon-btn" id="btnSidebar" title="Thanh bên">☰</button>
+  <div class="brand"><img class="logo" src="brand/taskncalendar.png" width="32" height="32" alt="TasknCalendar"><span>Lịch</span></div>
+  <button class="pill" id="btnToday">Hôm nay</button>
+  <button class="icon-btn" id="btnPrev" title="Trước">‹</button>
+  <button class="icon-btn" id="btnNext" title="Sau">›</button>
+  <h1 id="title"></h1><span class="badge" id="weekBadge"></span>
+  <div class="spacer"></div>
+  <div class="top-tools" role="group" aria-label="Công cụ lịch">
+    <button type="button" class="icon-btn top-tool" id="btnSync" title="Đồng bộ (F5)" aria-label="Đồng bộ">⟳</button>
+    <div class="top-search">
+      <button type="button" class="icon-btn top-tool" id="btnSearch" title="Tìm kiếm (Ctrl+K)" aria-label="Tìm kiếm" aria-expanded="false" aria-controls="topSearchPanel"><span class="top-search-icon" aria-hidden="true"></span></button>
+      <div id="topSearchPanel" class="top-search-panel" hidden>
+        <input id="search" class="search" type="search" aria-label="Tìm sự kiện, công việc" placeholder="Tìm sự kiện, công việc…">
+      </div>
+    </div>
+    <button type="button" class="icon-btn top-tool" id="btnHelp" title="Trợ giúp và phím tắt" aria-label="Trợ giúp và phím tắt"><span class="top-help-icon" aria-hidden="true">?</span></button>
+    <button type="button" class="icon-btn top-tool" id="btnCalaVoice" title="Nói chuyện với Cala" aria-label="Nói chuyện với Cala" aria-haspopup="dialog"><span class="cala-mic" aria-hidden="true"></span></button>
+    <button type="button" class="icon-btn top-tool" id="btnSettings" title="Cài đặt" aria-label="Cài đặt"><span aria-hidden="true">⚙︎</span></button>
+    <div id="viewControl" class="top-view">
+      <button type="button" id="viewSel" class="pill view-button" aria-label="Chế độ xem lịch" aria-haspopup="menu" aria-controls="viewOptions" aria-expanded="false">Tuần</button>
+      <div id="viewOptions" class="view-dropdown" role="menu" aria-label="Chế độ xem lịch" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-view-option="day">Ngày</button>
+        <button type="button" role="menuitemradio" aria-checked="true" tabindex="-1" data-view-option="week">Tuần</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-view-option="7day">7 ngày</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-view-option="month">Tháng</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-view-option="year">Năm</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-view-option="agenda">Lịch biểu</button>
+      </div>
+    </div>
+    <div class="seg" role="group" aria-label="Màn hình">
+      <button type="button" id="modeCal" class="on" title="Lịch" aria-label="Lịch" aria-pressed="true"><span class="top-calendar-icon" aria-hidden="true"></span></button>
+      <button type="button" id="modeTasks" title="Công việc" aria-label="Công việc" aria-pressed="false"><span class="top-tasks-icon" aria-hidden="true"></span></button>
+      <button type="button" id="modeProjects" title="Dự án" aria-label="Dự án" aria-pressed="false"><span class="top-projects-icon" aria-hidden="true"></span></button>
+      <button type="button" id="modeApps" title="Ứng dụng" aria-label="Ứng dụng" aria-pressed="false"><span class="top-studio-icon" aria-hidden="true"></span></button>
+      <button type="button" id="modeKb" title="Kho tri thức" aria-label="Kho tri thức" aria-pressed="false"><span class="top-kb-icon" aria-hidden="true"></span></button>
+    </div>
+    <div class="top-launcher">
+      <button type="button" class="icon-btn top-tool" id="btnLauncher" title="Ứng dụng mở nhanh" aria-label="Ứng dụng mở nhanh" aria-expanded="false" aria-controls="appLauncher">
+        <span class="launcher-icon" aria-hidden="true"></span>
+      </button>
+      <section id="appLauncher" class="app-launcher" aria-labelledby="launcherTitle" hidden>
+        <header><h2 id="launcherTitle">Mở nhanh</h2><button type="button" class="icon-btn sm" id="btnManageShortcuts" title="Quản lý liên kết" aria-label="Quản lý liên kết">✎</button></header>
+        <div class="launcher-grid" id="launcherGrid"></div>
+      </section>
+    </div>
+  </div>
+</header>
+<div id="layout">
+  <aside id="sidebar">
+    <div class="create-wrap">
+      <button class="create" id="btnCreate">＋ Tạo</button>
+      <div class="menu hidden" id="createMenu"><button data-new="event">📅 Sự kiện</button><button data-new="task">✔ Công việc</button></div>
+    </div>
+    <div class="mini">
+      <div class="mini-head"><b id="miniTitle"></b><span><button class="icon-btn sm" id="miniPrev">‹</button><button class="icon-btn sm" id="miniNext">›</button></span></div>
+      <div id="miniGrid" class="mini-grid"></div>
+    </div>
+    <div id="calList"></div>
+    <section id="unscheduledTasks" aria-label="Việc chưa ấn định" hidden></section>
+  </aside>
+  <main id="main"></main>
+  <aside id="appRail" aria-label="Ứng dụng">
+    <header><h2>Ứng dụng</h2><button type="button" class="icon-btn sm" id="btnAppRail" aria-controls="appRailList">›</button></header>
+    <div id="appRailList"></div>
+    <button type="button" class="app-rail-manage" id="btnAppRailManage">✎ Thêm, sắp xếp</button>
+  </aside>
+  <button type="button" class="assistant-float" id="btnAiDraft" title="Cala · Kéo để đổi vị trí" aria-label="Mở trợ lý Cala" aria-haspopup="dialog"><span class="assistant-mascot" aria-hidden="true"></span><span class="assistant-prop" aria-hidden="true"></span></button>
+</div>
+<div id="modalRoot"></div>
+<div id="toasts"></div>
+<script src="recur.js"></script>
+<script src="vietnam-holidays.js"></script>
+<script src="sync-merge.js"></script>
+<script src="lunar.js"></script>
+<script src="reminders.js"></script>
+<script src="search-results.js"></script>
+<script src="project-stats.js"></script>
+<script src="rich-text.js"></script>
+<!-- Các tệp trong app/ dùng chung một phạm vi toàn cục; thứ tự nạp quan trọng, start.js luôn cuối cùng. -->
+<script src="app/core.js"></script>
+<script src="app/data.js"></script>
+<script src="app/layout.js"></script>
+<script src="app/time-grid.js"></script>
+<script src="app/calendar-views.js"></script>
+<script src="app/projects.js"></script>
+<script src="app/project-views.js"></script>
+<script src="app/project-ui.js"></script>
+<script src="app/comment-editor.js"></script>
+<script src="app/project-card.js"></script>
+<script src="app/project-folders.js"></script>
+<script src="app/project-board.js"></script>
+<script src="app/actions.js"></script>
+<script src="app/preview.js"></script>
+<script src="app/quick-create.js"></script>
+<script src="app/editors.js"></script>
+<script src="app/mascot-shapes.js"></script>
+<script src="app/mascot-gear.js"></script>
+<script src="app/mascot-overdue.js"></script>
+<script src="app/ai-draft.js"></script>
+<script src="cala-wake-match.js"></script>
+<script src="app/cala-wake-local.js"></script>
+<script src="app/ai-voice.js"></script>
+<script src="app/settings.js"></script>
+<script src="app/cloud-settings.js"></script>
+<script src="app/navigation.js"></script>
+<script src="app/launcher.js"></script>
+<script src="app/search-keys.js"></script>
+<script src="app/calendar-editor.js"></script>
+<script src="app/help.js"></script>
+<script src="app/mail.js"></script>
+<script src="app/auto-restart.js"></script>
+<script src="app/knowledge.js"></script>
+<script src="app/changelog.js"></script>
+<script src="app/app-studio.js"></script>
+<script src="app/release-feed.js"></script>
+<script src="app/start.js"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+/* Chỉ dùng cho bản web. */
+[data-web-hidden]{display:none!important}
+.web-dialog{width:min(440px,calc(100vw - 32px));padding:20px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text)}
+.web-dialog::backdrop{background:#0009}
+.web-dialog h2{margin:0 0 10px;font-size:18px}
+.web-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
